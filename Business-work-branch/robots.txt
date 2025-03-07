@@ -1,0 +1,18 @@
+# www.robotstxt.org/
+# Permet à tous les robots d'exploration d'accéder à toutes les pages
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://coedo.fr/sitemap.xml
+
+# Désactive l'accès aux pages d'administration et aux fichiers sensibles
+Disallow: /admin/
+Disallow: /private/
+Disallow: /cgi-bin/
+Disallow: /*.php$
+Disallow: /*.sql$
+Disallow: /*.log$
+
+# Temps d'attente minimum entre les accès (en secondes)
+Crawl-delay: 10 
