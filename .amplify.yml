@@ -3,18 +3,16 @@ frontend:
   phases:
     preBuild:
       commands:
-        - ruby -v  # Vérifier la version de Ruby
-        - which ruby  # Vérifier où Ruby est installé
-        - gem install bundler
-        - gem install jekyll -v 4.3.4  # Forcer l'installation de Jekyll
-        - bundle install  # Installer les dépendances
+        - ruby -v                # Vérifie la version de Ruby (pour débogage)
+        - gem install bundler    # Installe Bundler
+        - bundle install         # Installe les dépendances spécifiées dans le Gemfile
     build:
       commands:
-        - JEKYLL_ENV=production bundle exec jekyll build  # Générer le site
+        - JEKYLL_ENV=production bundle exec jekyll build  # Construit le site en mode production
   artifacts:
-    baseDirectory: _site
+    baseDirectory: _site       # Dossier où Jekyll génère les fichiers statiques
     files:
-      - '**/*'
+      - '**/*'                # Inclut tous les fichiers dans _site
   cache:
     paths:
-      - .bundle/cache/**/*
+      - vendor/bundle/**/*     # Cache les gems installées pour accélérer les builds futurs
