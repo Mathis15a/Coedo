@@ -3,12 +3,13 @@ frontend:
   phases:
 <<<<<<< HEAD
 preBuild:
-  commands:
-    - rbenv install 3.1.2 || true
-    - rbenv global 3.1.2
-    - ruby -v
-    - gem install bundler
-    - bundle install --path vendor/bundle 
+      commands:
+        - rbenv install 3.1.2 || true
+        - rbenv global 3.1.2
+        - ruby -v
+        - gem install bundler
+        - gem install jekyll -v 4.3.4
+        - bundle install --path vendor/bundle
     build:
       commands:
         - JEKYLL_ENV=production bundle exec jekyll build
