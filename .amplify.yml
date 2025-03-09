@@ -3,12 +3,12 @@ frontend:
   phases:
     preBuild:
       commands:
-        - ruby -v  # Vérifier la version de Ruby
+        - ruby -v  # Vérifie la version de Ruby
         - gem install bundler
-        - bundle install
+        - bundle install  # Installe Jekyll et ses dépendances
     build:
       commands:
-        - JEKYLL_ENV=production bundle exec jekyll build
+        - JEKYLL_ENV=production bundle exec jekyll build  # Génère le site
   artifacts:
     baseDirectory: _site
     files:
