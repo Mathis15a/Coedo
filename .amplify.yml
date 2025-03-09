@@ -3,7 +3,8 @@ frontend:
   phases:
     preBuild:
       commands:
-        - gem install jekyll bundler
+        - ruby -v  # Vérifier la version de Ruby
+        - gem install bundler
         - bundle install
     build:
       commands:
@@ -14,4 +15,4 @@ frontend:
       - '**/*'
   cache:
     paths:
-      - .jekyll-cache/**/*
+      - .bundle/cache/**/*
