@@ -1,0 +1,26 @@
+version: 1
+frontend:
+  phases:
+<<<<<<< HEAD
+preBuild:
+  commands:
+    - rbenv install 3.1.2 || true
+    - rbenv global 3.1.2
+    - ruby -v
+    - gem install bundler
+    - bundle install --path vendor/bundle 
+    build:
+      commands:
+        - JEKYLL_ENV=production bundle exec jekyll build
+=======
+ 
+  artifacts:
+    baseDirectory: _site       # Dossier où Jekyll génère les fichiers statiques
+    files:
+      - '**/*'                # Inclut tous les fichiers dans _site
+  cache:
+    paths:
+<<<<<<< HEAD
+      - vendor/bundle/**/*
+=======
+ 
