@@ -3,9 +3,13 @@ frontend:
   phases:
     preBuild:
       commands:
-        - ruby -v                # Vérifie la version de Ruby (pour débogage)
-        - gem install bundler    # Installe Bundler
-        - bundle install         # Installe les dépendances spécifiées dans le Gemfile
+        - ruby -v                          # Vérifie la version de Ruby (débogage)
+        - gem install bundler              # Installe Bundler
+        # Solution de secours si le problème persiste :
+        - rbenv install 3.1.2 || true      # Installe Ruby 3.1.2 (ignore les erreurs si déjà installé)
+        - rbenv global 3.1.2               # Définit Ruby 3.1.2 comme version globale
+        - ruby -v                          # Confirme la nouvelle version de Ruby
+        - bundle install --path vendor/bundle  # Installe les dépendances dans vendor/bundle
     build:
       commands:
         - JEKYLL_ENV=production bundle exec jekyll build  # Construit le site en mode production
@@ -15,4 +19,5 @@ frontend:
       - '**/*'                # Inclut tous les fichiers dans _site
   cache:
     paths:
-      - vendor/bundle/**/*     # Cache les gems installées pour accélérer les builds futurs
+      - vendor/bundle/**/*     # Cache les gems installées dans vendor/bundle
+      - .ruby-version         # Cache la version de Ruby (optionnel)
