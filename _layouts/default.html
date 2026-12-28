@@ -31,12 +31,12 @@
   <meta property="og:description" content="Transformez votre présence digitale avec nos solutions web sur mesure.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.coedo.fr">
-  <meta property="og:image" content="https://www.coedo.fr/custom-assets/og-image.jpg">
+  <meta name="image" property="og:image" content="https://www.coedo.fr/custom-assets/Logo-Coedo-base-bleu.webp">
   <meta property="og:locale" content="fr_FR">
 
   <!-- 7. Balises techniques complémentaires -->
   <meta name="theme-color" content="#043873">
-  <link rel="canonical" href="https://www.coedo.fr">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <!-- 8. Préchargement des polices -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,28 +54,70 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
   <!-- 10. Feuilles de style personnalisées -->
-  <link rel="stylesheet" href="/custom-assets/css/custom.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/custom-assets/css/header.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/custom-assets/css/footer.css">
+
+  {% if page.custom_css %}
+  <link rel="stylesheet" href="{{ page.custom_css }}">
+  {% else %}
+  <link rel="stylesheet" href="/assets/css/main.css">
+  {% endif %}
   <!-- <link rel="stylesheet" href="/assets/main.css"> -->
-  <link rel="preload" as="image" href="../custom-assets/waves.webp" type="image/webp">
+  <link rel="preload" fetchpriority="high" as="image" href="{{ site.baseurl }}/custom-assets/waves.webp"
+    type="image/webp">
 
   <!-- 11. Favicon (format moderne recommandé) AJOUTER UN FAVICON QUAND LOGO PRET -->
-  <link rel="icon" type="image/png" sizes="32x32" href="../custom-assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../custom-assets/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/custom-assets/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/custom-assets/android-chrome-192x192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/custom-assets/android-chrome-512x512.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/custom-assets/apple-touch-icon.png">
-  <link rel="manifest" href="/custom-assets/site.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/custom-assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ site.baseurl }}/custom-assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ site.baseurl }}/custom-assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ site.baseurl }}/custom-assets/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="{{ site.baseurl }}/custom-assets/android-chrome-512x512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ site.baseurl }}/custom-assets/apple-touch-icon.png">
+  <link rel="manifest" href="{{ site.baseurl }}/custom-assets/site.webmanifest">
   <meta name="theme-color" content="#043873">
-  <link rel="mask-icon" href="/custom-assets/Safari pinned tab.svg" color="#043873">
+  <link rel="mask-icon" href="{{ site.baseurl }}/custom-assets/Safari pinned tab.svg" color="#043873">
 
   <!-- 13. Chargement waves  -->
-  <link rel="preload" href="/custom-assets/waves.webp" as="image"
-    imagesrcset="/custom-assets/waves-400.webp  400w, /custom-assets/waves-800.webp 800w"
-    imagesizes="(max-width: 600px) 400px, 800px">
+  <link rel="preload" fetchpriority="high" href="{{ site.baseurl }}/custom-assets/waves.webp" as="image">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+  <!-- 14. Chargement axeptio -->
+  <script>
+    window.axeptioSettings = {
+      clientId: "67d2a2b55a090317ad0bd68b",
+      cookiesVersion: "coedo-fr-EU",
+      googleConsentMode: {
+        default: {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          wait_for_update: 500
+        }
+      }
+    };
 
+    (function (d, s) {
+      var t = d.getElementsByTagName(s)[0], e = d.createElement(s);
+      e.async = true; e.src = "//static.axept.io/sdk.js";
+      t.parentNode.insertBefore(e, t);
+    })(document, "script");
+  </script>
+  <!--Fin axceptio  -->
+
+  <!--Début Hotjar  -->
+  <script>
+    (function (c, s, q, u, a, r, e) {
+      c.hj = c.hj || function () { (c.hj.q = c.hj.q || []).push(arguments) };
+      c._hjSettings = { hjid: a };
+      r = s.getElementsByTagName('head')[0];
+      e = s.createElement('script');
+      e.async = true;
+      e.src = q + c._hjSettings.hjid + u;
+      r.appendChild(e);
+    })(window, document, 'https://static.hj.contentsquare.net/c/csq-', '.js', 5338409);
+  </script>
+  <!--Hotjar fin  -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -138,7 +180,7 @@
 
 
   <main class="page-content" aria-label="Content">
-    {% include acceuil.html %}
+    {{ content }}
   </main>
 
   {% include footer.html %}
@@ -201,9 +243,6 @@
     });
   </script>
 
-
-
-
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const phrases = document.querySelectorAll('.phrase-block');
@@ -228,6 +267,7 @@
       activatePhrase(0);
     });
   </script>
+
   <script type="text/javascript">
     (function (C, A, L) {
       let p = function (a, ar) { a.q.push(ar); };
@@ -267,7 +307,6 @@
       "layout": "month_view"
     });
   </script>
-
 
 </body>
 
