@@ -34,10 +34,10 @@ title: "Mentions Légales"
 
     <section>
         <h2>2. Hébergeur du Site</h2>
-        <p><strong>Nom de l'hébergeur :</strong> AWS (Amazon Web Services)</p>
-        <p><strong>Adresse :</strong> 410 Terry Avenue North, Seattle, WA 98109, États-Unis</p>
-        <p><strong>Téléphone :</strong> +1 206-266-1000</p>
-        <p><strong>Email :</strong> support@aws.amazon.com</p>
+        <p><strong>Nom de l'hébergeur :</strong> Cloudflare, Inc.</p>
+        <p><strong>Adresse :</strong> 101 Townsend St., San Francisco, CA 94107, États-Unis</p>
+        <p><strong>Téléphone :</strong> +1 888-993-5273</p>
+        <p><strong>Site web :</strong> https://www.cloudflare.com</p>
     </section>
 
     <section>
